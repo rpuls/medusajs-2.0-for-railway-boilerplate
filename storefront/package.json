@@ -11,7 +11,7 @@
     "wait": "await-backend",
     "launcher": "launch-storefront",
     "dev": "npm run wait && npm run launcher dev",
-    "build": "npm run wait && npm run launcher build",
+    "build": "npm run wait && node await-stable-backend.js && npm run launcher build",
     "start": "npm run launcher start",
     "build:next": "next build",
     "lint": "eslint .",

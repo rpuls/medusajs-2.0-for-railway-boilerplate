@@ -168,6 +168,12 @@ Things that have bitten this template before:
   index exists, and startup then fills the whole index.
 - During a Railway redeploy the old container keeps answering `/health`, so a
   200 right after a redeploy proves nothing about the new code.
+- On a fresh deploy the backend's public domain still answers some requests
+  with Railway's 404 "Application not found" for a while after its first
+  healthy response. Next 16 builds fast enough to prerender inside that window,
+  so `pnpm build` runs `await-stable-backend.js` after `await-backend`: it
+  waits for 45 seconds without a failed `/health`. Without it the first
+  storefront build of every new deploy failed.
 - A cart completes only with one shipping method per shipping profile among
   its items, and Medusa lists every option for the address whatever its
   profile. So the checkout delivery step asks once per profile, using
