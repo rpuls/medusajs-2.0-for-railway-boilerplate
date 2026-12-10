@@ -70,7 +70,10 @@ export const revalidateCacheTag = async (tag: string): Promise<void> => {
   const cacheTag = await getCacheTag(tag)
 
   if (cacheTag) {
-    revalidateTag(cacheTag)
+    // Expires at once, as revalidateTag(tag) did before Next 16. A profile
+    // such as "max" would serve the stale entry once more, and a shopper
+    // would not see their own cart change.
+    revalidateTag(cacheTag, { expire: 0 })
   }
 }
 

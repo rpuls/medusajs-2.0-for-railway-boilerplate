@@ -51,9 +51,9 @@ const nextConfig = {
         headers: [{ key: "Link", value: '</.well-known/ucp>; rel="ucp"' }],
       },
       // Upstream also sets `Vary: Accept` on product pages here, because the
-      // same URL answers HTML or Markdown (see the rewrites below). Next 15
-      // replaces the Vary header of a page response with its own, so it never
-      // arrived; the Markdown route sends it on its side.
+      // same URL answers HTML or Markdown (see the rewrites below). Next (15
+      // and 16.5, tested) replaces the Vary header of a page response with its
+      // own, so it never arrives; the Markdown route sends it on its side.
     ]
   },
   async rewrites() {
@@ -72,9 +72,6 @@ const nextConfig = {
         },
       ],
     }
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   typescript: {
     ignoreBuildErrors: true,
