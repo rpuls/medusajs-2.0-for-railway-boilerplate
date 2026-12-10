@@ -48,10 +48,14 @@ services:
       start_interval: 2s
 
   meilisearch:
-    image: getmeili/meilisearch:v1.49.0
+    image: getmeili/meilisearch:v1.60.0
     restart: unless-stopped
     environment:
       MEILI_ENV: development
+      # A newer image refuses to open a volume written by an older one and
+      # exits, which leaves search down. This migrates the volume on startup
+      # instead, and does nothing once it is current.
+      MEILI_UPGRADE_DB: "true"
       # Local-only key; use a strong generated key in production.
       MEILI_MASTER_KEY: local_meilisearch_master_key
     ports:

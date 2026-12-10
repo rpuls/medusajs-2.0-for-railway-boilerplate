@@ -273,6 +273,12 @@ keep these when changing it:
 - A dependency refresh with pnpm only resolves from scratch after deleting
   both `pnpm-lock.yaml` and `node_modules`: pnpm otherwise reuses
   `node_modules/.pnpm/lock.yaml` and keeps old transitive versions.
+- MeiliSearch went from 1.49 to 1.60 for its security fixes (1.53.2, 1.55.1,
+  1.56.1, 1.60.0). A newer MeiliSearch exits on a volume written by an older
+  one, so the service needs `MEILI_UPGRADE_DB=true` (as in
+  `docker-compose.yml`), which migrates it on startup and is harmless after.
+  If the volume is lost instead, the backend sees the empty index on boot and
+  reseeds it from Postgres.
 
 ## Medusa knowledge
 
