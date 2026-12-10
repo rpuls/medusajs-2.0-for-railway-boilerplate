@@ -39,12 +39,13 @@ calculation changes:
 ## Regenerating
 
 The HTML is the source of truth. Edit `railway-stack.html`, then re-derive the
-dark variant and re-export both. Drawn with the
+dark variant and re-export both. The PNGs are the `<svg>` element alone,
+rendered 1200 px wide at device scale 2 (2400 x 1500), without the page header. Drawn with the
 [diagram-design](https://github.com/cathrynlavery/diagram-design) skill:
 architecture type, `doc-inline` preset, default editorial palette.
 
-Two labels carry version numbers (`Next.js 15 · React 19` on the storefront,
-`Medusa 2.22 · admin /app` on the backend), so a major upgrade means editing the
+Two labels carry version numbers (`Next.js 16 · React 19` on the storefront,
+`Medusa 2.23 · admin /app` on the backend), so a major upgrade means editing the
 diagram alongside the version badge at the top of the root README.
 
 The layout obeys a set of connector rules that are easy to break by hand: every

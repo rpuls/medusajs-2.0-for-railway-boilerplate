@@ -30,7 +30,7 @@ directly when assembling the compiled server, so an npm or yarn install gets you
 a tree that works locally and a deploy that fails.
 
 Node 22.22 or later, per `.nvmrc`. The floor is real rather than cautious:
-`@medusajs/medusa@2.22` declares `>=22.22.0`.
+`@medusajs/medusa@2.23` declares `>=22.22.0`.
 
 To point a local backend at a deployed database, copy `DATABASE_URL` out of
 Railway into your `.env`. `pnpm ib` migrates that database to your local

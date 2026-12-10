@@ -14,8 +14,8 @@ Deploys the official open-source Medusa 2.0 release and its Next.js starter stor
 </p>
 
 <p align="center">
-  <img alt="Medusa 2.22.1" src="https://img.shields.io/badge/Medusa-2.22.1-1a1a1a">
-  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-1a1a1a">
+  <img alt="Medusa 2.23.2" src="https://img.shields.io/badge/Medusa-2.23.2-1a1a1a">
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1a1a1a">
   <img alt="3,800+ deploys" src="https://img.shields.io/badge/Railway%20deploys-3%2C800%2B-6c5ce7">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/rpuls/medusajs-2.0-for-railway-boilerplate"></a>
   <a href="https://github.com/rpuls/medusajs-2.0-for-railway-boilerplate/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/rpuls/medusajs-2.0-for-railway-boilerplate"></a>
@@ -39,7 +39,7 @@ One click provisions and connects every service (Postgres, Redis, MeiliSearch, S
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/medusajs-2-0-storefront?referralCode=-Yg50p)
 
-**Updated to Medusa 2.22.1 on 29 October 2026.**
+**Updated to Medusa 2.23.2 on 10 December 2026.**
 
 Deployed more than 3,800 times since 2023, and over 1,100 of those stores are still serving customers today.
 

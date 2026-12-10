@@ -37,7 +37,7 @@ nothing else.
 
 Node 22.22 or later. Both packages carry a `.nvmrc`, so `nvm use` in either
 directory picks the right one. The floor is real rather than cautious:
-`@medusajs/medusa@2.22` declares `>=22.22.0`.
+`@medusajs/medusa@2.23` declares `>=22.22.0`.
 
 ```bash
 # from the repo root: postgres, redis, meilisearch and a MinIO bucket
@@ -63,17 +63,12 @@ the publishable API key from the backend and injects it.
 ```bash
 (cd backend && pnpm exec tsc --noEmit)
 (cd storefront && pnpm typecheck)
-(cd storefront && NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=placeholder pnpm lint)
+(cd storefront && pnpm lint)
 ```
 
-The placeholder on the lint line is not optional and not a workaround. `next lint`
-loads `next.config.js`, which calls `checkEnvVariables()` and exits when that
-variable is unset. Your `.env.local` normally leaves it empty, because the
-storefront fetches the real key from the backend at boot rather than reading it
-from a file. Only its presence is checked here, never its value.
-
-Both should be clean. Note that `next.config.js` ships with
-`typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds` on, deliberately:
+All three should be clean (lint may print warnings). Note that `next.config.js`
+ships with `typescript.ignoreBuildErrors` on, and since Next 16 `next build` no
+longer lints at all, deliberately:
 thousands of people deploy this repo and their own customizations should not
 brick a Railway deploy over a type error. That makes the scripts above the only
 thing standing between a type error and `master`, so please run them.
