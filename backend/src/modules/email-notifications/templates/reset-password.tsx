@@ -1,4 +1,4 @@
-import { Button, Link, Section, Text, Hr } from '@react-email/components'
+import { Button, Link, Section, Text, Hr } from 'react-email'
 import { Base } from './base'
 
 /**

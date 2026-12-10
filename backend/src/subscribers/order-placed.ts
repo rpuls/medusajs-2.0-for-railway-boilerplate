@@ -28,6 +28,13 @@ export default async function orderPlacedHandler({
     }
   }
 
+  // An order created without an email (a draft order, say) has nobody to
+  // send the confirmation to.
+  if (!order.email) {
+    console.warn('Order', order.id, 'has no email address, so no confirmation was sent')
+    return
+  }
+
   try {
     await notificationModuleService.createNotifications({
       to: order.email,

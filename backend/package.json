@@ -21,50 +21,49 @@
     "email:dev": "email dev --dir=./src/modules/email-notifications/templates --port=3002"
   },
   "dependencies": {
-    "@medusajs/admin-sdk": "2.22.1",
-    "@medusajs/admin-shared": "2.22.1",
-    "@medusajs/cli": "2.22.1",
-    "@medusajs/dashboard": "2.22.1",
-    "@medusajs/draft-order": "2.22.1",
-    "@medusajs/framework": "2.22.1",
-    "@medusajs/icons": "2.22.1",
-    "@medusajs/medusa": "2.22.1",
-    "@medusajs/notification-sendgrid": "2.22.1",
-    "@medusajs/payment-stripe": "2.22.1",
-    "@medusajs/ui": "4.2.8",
-    "@medusajs/workflow-engine-redis": "2.22.1",
+    "@medusajs/admin-sdk": "2.23.2",
+    "@medusajs/admin-shared": "2.23.2",
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/dashboard": "2.23.2",
+    "@medusajs/draft-order": "2.23.2",
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/icons": "2.23.2",
+    "@medusajs/medusa": "2.23.2",
+    "@medusajs/notification-sendgrid": "2.23.2",
+    "@medusajs/payment-stripe": "2.23.2",
+    "@medusajs/ui": "4.3.2",
+    "@medusajs/workflow-engine-redis": "2.23.2",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@react-email/components": "^1.0.1",
-    "@rokmohar/medusa-plugin-meilisearch": "2.4.0",
+    "@react-email/render": "^2.3.1",
+    "@rokmohar/medusa-plugin-meilisearch": "2.5.0",
+    "@tanstack/react-query": "5.107.1",
     "medusajs-launch-utils": "0.2.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "resend": "6.25.0",
-    "ssh2": "1.17.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-email": "^6.11.19",
+    "react-i18next": "18.0.1",
+    "react-router-dom": "7.18.5",
+    "resend": "6.43.1",
+    "ssh2": "1.17.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@medusajs/test-utils": "2.22.1",
-    "@react-email/preview-server": "^5.1.0",
-    "@swc/core": "1.16.1",
+    "@medusajs/test-utils": "2.23.2",
+    "@swc/core": "1.16.30",
     "@types/node": "^22.19.1",
-    "@types/react": "^18.3.27",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@types/ssh2": "1.15.6",
-    "react-email": "^5.1.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   },
   "pnpm": {
-    "overrides": {
-      "fast-xml-parser": "5.5.8",
-      "protobufjs": "7.5.5"
-    },
     "neverBuiltDependencies": [
       "cpu-features",
       "ssh2"
     ]
   },
-  "packageManager": "pnpm@9.10.0",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.22",
     "pnpm": ">=9"
