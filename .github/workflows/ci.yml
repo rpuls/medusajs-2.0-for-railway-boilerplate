@@ -30,16 +30,17 @@ jobs:
     name: Backend typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 10
+          # The pnpm version comes from the package's own packageManager
+          # field, the same one Railway installs, so the two cannot drift.
+          package_json_file: backend/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          # Read from backend/.nvmrc so the floor lives in one place. It is
-          # 22.22 because @medusajs/medusa@2.22 declares ">=22.22.0".
+          # Read from backend/.nvmrc so the version lives in one place.
           node-version-file: backend/.nvmrc
           cache: pnpm
           cache-dependency-path: backend/pnpm-lock.yaml
@@ -56,13 +57,15 @@ jobs:
     name: Storefront typecheck and lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 10
+          # The pnpm version comes from the package's own packageManager
+          # field, the same one Railway installs, so the two cannot drift.
+          package_json_file: storefront/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: storefront/.nvmrc
           cache: pnpm
