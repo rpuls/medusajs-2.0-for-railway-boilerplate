@@ -1,5 +1,5 @@
 import { test, expect, APIRequestContext } from "@playwright/test"
-import { addProductToCart, qaEnv, url } from "./helpers"
+import { addProductToCart, manualPaymentOption, qaEnv, url } from "./helpers"
 
 /**
  * A store with a second shipping profile, say a sofa that ships by freight.
@@ -247,7 +247,7 @@ test.describe.serial("Products in a second shipping profile", () => {
     await expect(submit).toBeEnabled()
     await submit.click()
 
-    await page.getByTestId("payment-option-radio").first().click()
+    await manualPaymentOption(page).click()
     await page.getByTestId("submit-payment-button").click()
     const placeOrder = page.getByTestId("submit-order-button")
     await expect(placeOrder).toBeEnabled()

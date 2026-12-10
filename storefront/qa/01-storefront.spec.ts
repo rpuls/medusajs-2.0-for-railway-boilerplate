@@ -174,15 +174,15 @@ test.describe("Storefront shell", () => {
     await expect(hero).toHaveCSS("border-style", "dashed")
   })
 
-  test("the next-steps cards point at the setup videos", async ({ page }) => {
+  test("the next-steps cards point at the videos", async ({ page }) => {
     await page.goto(url())
 
-    // A fresh deploy cannot take money or send mail until these are
-    // configured. Search is deliberately absent: Railway wires MeiliSearch up
-    // automatically, so a card for it would send people off to do work that is
-    // already done.
+    // A fresh deploy cannot take money or send mail until the first two are
+    // configured; the third walks through the AI features. Search is
+    // deliberately absent: Railway wires MeiliSearch up automatically, so a
+    // card for it would send people off to do work that is already done.
     const cards = page.getByTestId("hero-guide-card")
-    await expect(cards).toHaveCount(2)
+    await expect(cards).toHaveCount(3)
     await expect(page.getByTestId("hero-next-steps")).not.toContainText(/meilisearch|search/i)
 
     for (const card of await cards.all()) {

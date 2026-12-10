@@ -3,9 +3,9 @@ name: CI
 # Type checking and linting on every pull request.
 #
 # This exists because `storefront/next.config.js` deliberately ships with
-# `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds` turned on:
-# thousands of people deploy this repo, and their own customizations should not
-# brick a Railway deploy over a type error. The cost of that decision is that
+# `typescript.ignoreBuildErrors` turned on, and since Next 16 `next build` does
+# not lint at all: thousands of people deploy this repo, and their own
+# customizations should not brick a Railway deploy over a type error. The cost of that decision is that
 # nothing stops a type error reaching master, which is exactly how the storefront
 # accumulated 17 of them unnoticed. This workflow is the replacement gate.
 #
@@ -30,16 +30,17 @@ jobs:
     name: Backend typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 10
+          # The pnpm version comes from the package's own packageManager
+          # field, the same one Railway installs, so the two cannot drift.
+          package_json_file: backend/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          # Read from backend/.nvmrc so the floor lives in one place. It is
-          # 22.22 because @medusajs/medusa@2.22 declares ">=22.22.0".
+          # Read from backend/.nvmrc so the version lives in one place.
           node-version-file: backend/.nvmrc
           cache: pnpm
           cache-dependency-path: backend/pnpm-lock.yaml
@@ -56,13 +57,15 @@ jobs:
     name: Storefront typecheck and lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 10
+          # The pnpm version comes from the package's own packageManager
+          # field, the same one Railway installs, so the two cannot drift.
+          package_json_file: storefront/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: storefront/.nvmrc
           cache: pnpm
@@ -78,9 +81,4 @@ jobs:
 
       - name: Lint
         working-directory: storefront
-        # `next lint` loads next.config.js, which calls checkEnvVariables() and
-        # exits 1 on a missing publishable key. The value is never used for
-        # anything here, only its presence is checked.
-        env:
-          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: pk_ci_placeholder
         run: pnpm lint

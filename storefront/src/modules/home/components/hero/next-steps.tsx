@@ -8,7 +8,9 @@ import { Text, clx } from "@medusajs/ui"
  * A fresh deploy leaves two things unconfigured that a real shop cannot open
  * without: taking money and sending mail. Each has a setup video, so this
  * points at them in the order a shop owner needs them rather than making them
- * go hunting through the README.
+ * go hunting through the README. The third card is the walkthrough of the AI
+ * features, which work on every deploy but do nothing until the owner connects
+ * an assistant in the admin.
  *
  * Only genuinely outstanding work belongs here. Search is not listed because it
  * works on every deploy: on MeiliSearch in the full template, and on Medusa's
@@ -25,6 +27,7 @@ type Guide = {
   videoId: string
   title: string
   description: string
+  cta: string
 }
 
 const GUIDES: Guide[] = [
@@ -33,12 +36,21 @@ const GUIDES: Guide[] = [
     title: "Learn how to setup payment",
     description:
       "Connect Stripe so the checkout can accept real orders instead of the manual test provider.",
+    cta: "Watch the setup video",
   },
   {
     videoId: "pbdZm26YDpE",
     title: "Learn how to setup emailing",
     description:
       "Set up Resend so order confirmations and admin invites actually reach an inbox.",
+    cta: "Watch the setup video",
+  },
+  {
+    videoId: "4RyCL2UhCN8",
+    title: "Learn how the AI features work",
+    description:
+      "Run the store from ChatGPT or Claude through its MCP server, and get your products recommended by AI assistants.",
+    cta: "Watch the walkthrough",
   },
   // Deliberately no search card. Search works out of the box, so pointing
   // people at a setup video would send them off to do work that is already
@@ -112,7 +124,7 @@ const NextSteps = () => {
                   {guide.description}
                 </Text>
                 <span className="mt-1 flex items-center gap-x-1 text-ui-fg-interactive txt-small">
-                  Watch the setup video
+                  {guide.cta}
                   <ArrowUpRightMini />
                 </span>
               </div>

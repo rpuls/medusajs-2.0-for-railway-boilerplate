@@ -1,5 +1,5 @@
 import { test, expect, APIRequestContext } from "@playwright/test"
-import { qaEnv, url } from "./helpers"
+import { manualPaymentOption, qaEnv, url } from "./helpers"
 
 /**
  * The shopper side of agentic commerce (src/lib/ucp): the UCP profile at
@@ -254,7 +254,7 @@ test.describe("UCP: shopping from an AI assistant", () => {
     await page.goto(pathOf(checkout.continue_url))
     await page.getByTestId("delivery-option-radio").first().click()
     await page.getByTestId("submit-delivery-option-button").click()
-    await page.getByTestId("payment-option-radio").first().click()
+    await manualPaymentOption(page).click()
     await page.getByTestId("submit-payment-button").click()
     const placeOrder = page.getByTestId("submit-order-button")
     await expect(placeOrder).toBeEnabled()

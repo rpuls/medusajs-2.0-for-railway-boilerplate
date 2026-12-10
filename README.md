@@ -14,8 +14,8 @@ Deploys the official open-source Medusa 2.0 release and its Next.js starter stor
 </p>
 
 <p align="center">
-  <img alt="Medusa 2.22.1" src="https://img.shields.io/badge/Medusa-2.22.1-1a1a1a">
-  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-1a1a1a">
+  <img alt="Medusa 2.23.2" src="https://img.shields.io/badge/Medusa-2.23.2-1a1a1a">
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1a1a1a">
   <img alt="3,800+ deploys" src="https://img.shields.io/badge/Railway%20deploys-3%2C800%2B-6c5ce7">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/rpuls/medusajs-2.0-for-railway-boilerplate"></a>
   <a href="https://github.com/rpuls/medusajs-2.0-for-railway-boilerplate/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/rpuls/medusajs-2.0-for-railway-boilerplate"></a>
@@ -35,11 +35,11 @@ Deploys the official open-source Medusa 2.0 release and its Next.js starter stor
 
 One click provisions and connects every service (Postgres, Redis, MeiliSearch, S3-compatible storage, backend and storefront), runs the migrations, seeds the database, creates your admin user with a strong random password, and shares API keys between the services automatically. When the health checks go green, the store is live. You handle products; the template handles plumbing.
 
-**And you can run it from ChatGPT or Claude.** Every store also gets its own MCP server, which this template adds on top of Medusa's open-source release. Connect an AI assistant from the admin and ask it for a sales report, a restock list, a new product, or the regions, shipping and tax rates for a country you want to start selling to. Anything shoppers would see waits for your click. [How it works](#run-the-store-from-an-ai-assistant).
+**And you can run it from ChatGPT or Claude.** Every store also gets its own MCP server, which this template adds on top of Medusa's open-source release. Connect an AI assistant from the admin and ask it for a sales report, a restock list, a new product, or the regions, shipping and tax rates for a country you want to start selling to. Anything shoppers would see waits for your click. [How it works](#run-the-store-from-an-ai-assistant), or [watch the walkthrough](https://youtu.be/4RyCL2UhCN8).
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/medusajs-2-0-storefront?referralCode=-Yg50p)
 
-**Updated to Medusa 2.22.1 on 29 October 2026.**
+**Updated to Medusa 2.23.2 on 10 December 2026.**
 
 Deployed more than 3,800 times since 2023, and over 1,100 of those stores are still serving customers today.
 
@@ -207,6 +207,11 @@ More detail in [storefront/README.md](storefront/README.md).
 </details>
 
 ## Run the store from an AI assistant
+
+[![Watch: how the AI features of this Medusa template work](https://img.youtube.com/vi/4RyCL2UhCN8/hqdefault.jpg)](https://youtu.be/4RyCL2UhCN8)
+
+Understand how the MCP server, the shopper side and the product feeds work
+together in this template: [watch the walkthrough on YouTube](https://youtu.be/4RyCL2UhCN8).
 
 Every store comes with its own MCP server, so ChatGPT, Claude and other MCP
 clients can work on it. Open **AI assistants** in the admin, copy the server URL

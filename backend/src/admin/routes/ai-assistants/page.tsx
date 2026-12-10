@@ -70,7 +70,15 @@ const AiAssistantsPage = () => {
             <Heading level="h1">AI assistants</Heading>
             <Text size="small" className="text-ui-fg-subtle">
               Let ChatGPT, Claude or any other MCP client work on this store. They sign in as you, on this
-              backend, and can only use the tools listed below.
+              backend, and can only use the tools listed below.{' '}
+              <a
+                className="text-ui-fg-interactive hover:underline"
+                href="https://youtu.be/4RyCL2UhCN8"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Watch how it works
+              </a>
             </Text>
           </div>
           <StatusBadge color={overview.enabled ? 'green' : 'grey'}>{overview.enabled ? 'On' : 'Off'}</StatusBadge>

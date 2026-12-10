@@ -28,7 +28,7 @@ docs").
 | `backend/src/jobs/` | `push-openai-feed.ts`: uploads the storefront's OpenAI product feed to OpenAI's SFTP server daily, only when `OPENAI_FEED_SFTP_*` is set. |
 | `backend/src/modules/email-notifications/` | Resend provider and react-email templates. |
 | `backend/src/store-mcp/` | The store MCP server: OAuth authorization server, MCP tools, consent page. Its tables are `backend/src/modules/store-mcp/`, its admin page and widget `backend/src/admin/`. See [docs/store-mcp.md](docs/store-mcp.md). |
-| `storefront/` | Next.js 15 App Router storefront. Its own pnpm package. |
+| `storefront/` | Next.js 16 App Router storefront. Its own pnpm package. |
 | `storefront/src/lib/data/` | Every Store API call. Read the comment in `regions.ts` before adding one. |
 | `storefront/src/lib/ucp/` | The shopper side of AI commerce (UCP): `/.well-known/ucp`, the MCP server at `/ucp/mcp`, REST at `/ucp/v1`. Ported from upstream's dtc-starter; no auth, guest carts only. Not the backend's admin `/mcp`. |
 | `storefront/src/app/feeds/` | Product feeds: `/feeds/google/{country}.xml` for Google Merchant Center, `/feeds/openai/{country}.csv` for ChatGPT shopping. Built by `src/lib/util/product-feed.ts`, one row per variant. |
@@ -44,7 +44,7 @@ There is no root `package.json` and no workspace. Run every command inside
 - **pnpm only.** `postBuild.js` runs `pnpm i --frozen-lockfile` inside the
   compiled server, so an npm or yarn install works locally and fails on deploy.
   Commit both `pnpm-lock.yaml` files after any dependency change.
-- **Node 22.22 or later** (`.nvmrc` in both packages). Medusa 2.22 requires it.
+- **Node 22.22 or later** (`.nvmrc` in both packages). Medusa 2.23 requires it.
 - Keep every `@medusajs/*` package on the same version, in both packages, and
   `@medusajs/ui` on the version Medusa co-released with it.
 
@@ -86,8 +86,9 @@ cd backend    && pnpm exec tsc --noEmit
 cd storefront && pnpm typecheck && pnpm lint
 ```
 
-`storefront/next.config.js` ignores type and lint errors during `next build` on
-purpose, so deployers' own edits never brick a deploy. That makes the commands
+`storefront/next.config.js` ignores type errors during `next build` on purpose,
+and Next 16 no longer lints during a build, so deployers' own edits never brick
+a deploy. That makes the commands
 above the only gate. Run them.
 
 ## QA suite
@@ -167,6 +168,12 @@ Things that have bitten this template before:
   index exists, and startup then fills the whole index.
 - During a Railway redeploy the old container keeps answering `/health`, so a
   200 right after a redeploy proves nothing about the new code.
+- On a fresh deploy the backend's public domain still answers some requests
+  with Railway's 404 "Application not found" for a while after its first
+  healthy response. Next 16 builds fast enough to prerender inside that window,
+  so `pnpm build` runs `await-stable-backend.js` after `await-backend`: it
+  waits for 45 seconds without a failed `/health`. Without it the first
+  storefront build of every new deploy failed.
 - A cart completes only with one shipping method per shipping profile among
   its items, and Medusa lists every option for the address whatever its
   profile. So the checkout delivery step asks once per profile, using
@@ -179,7 +186,7 @@ Things that have bitten this template before:
 - Every storefront route that is not region-prefixed (`/llms.txt`,
   `/.well-known/ucp`, `/ucp/`, `/buy/`, `/feeds/`) must be excluded in the
   matcher in `src/middleware.ts`, or it is 307'd to `/gb/...` and a 404.
-  Next 15 does serve an `app/.well-known/` folder.
+  Next does serve an `app/.well-known/` folder.
 - The product feeds answer 503, never an empty file, when the catalogue cannot
   be read: Merchant Center takes a fetched feed as the whole catalogue, so an
   empty one delists every product. The OpenAI upload job skips a feed with no
@@ -235,6 +242,43 @@ keep these when changing it:
   `updateProductVariantsWorkflow` per variant. `countries` on
   `updateRegionsWorkflow` and `geo_zones` on `updateServiceZonesWorkflow`
   replace the whole list the same way: send the existing ones along.
+
+## Known 2.22 to 2.23 notes
+
+- `defineConfig` adds `@medusajs/cloud` to every project since 2.22.7. Its
+  admin widget crashes the products, orders and regions pages under `pnpm dev`
+  ("usePermissions must be used within a PermissionsProvider"), so
+  `medusa-config.js` registers it with `disabled: true`. Drop that entry once
+  upstream fixes the widget.
+- TypeScript 6 refuses `baseUrl`. The backend imports by relative path; the
+  storefront's `paths` start with `./`.
+- The email templates import from `react-email` (one package since v6), not
+  `@react-email/components`.
+- BullMQ 6 and ioredis 6 store jobs in a format older releases cannot read.
+  Do not roll a backend back below 2.23 on the same Redis, and redeploy every
+  backend instance (server and workers) together.
+- Next 16 removed `next lint`: `pnpm lint` runs ESLint 9 with
+  `eslint.config.mjs`. Stay on ESLint 9 until `eslint-config-next`
+  supports 10. Parallel route slots need a `default.tsx`, and
+  `revalidateTag` takes a second argument.
+- Next 16 still drops a `Vary` header set on a page response (see
+  `next.config.js`).
+- A local production build keeps fetch responses in `.next/cache`, including
+  each region's payment providers. After enabling Stripe locally, delete
+  `storefront/.next/cache` before rebuilding, or `13-payment` finds no card
+  option.
+- QA checkouts pick the manual payment option by its provider id
+  (`manualPaymentOption` in `qa/helpers.ts`). Picking the first option
+  breaks as soon as Stripe is enabled, because the card is listed first.
+- A dependency refresh with pnpm only resolves from scratch after deleting
+  both `pnpm-lock.yaml` and `node_modules`: pnpm otherwise reuses
+  `node_modules/.pnpm/lock.yaml` and keeps old transitive versions.
+- MeiliSearch went from 1.49 to 1.60 for its security fixes (1.53.2, 1.55.1,
+  1.56.1, 1.60.0). A newer MeiliSearch exits on a volume written by an older
+  one, so the service needs `MEILI_UPGRADE_DB=true` (as in
+  `docker-compose.yml`), which migrates it on startup and is harmless after.
+  If the volume is lost instead, the backend sees the empty index on boot and
+  reseeds it from Postgres.
 
 ## Medusa knowledge
 

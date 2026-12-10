@@ -26,7 +26,7 @@ import {
   S3_ACL,
   MEILISEARCH_HOST,
   MEILISEARCH_ADMIN_KEY
-} from 'lib/constants';
+} from './src/lib/constants';
 
 loadEnv(process.env.NODE_ENV, process.cwd());
 
@@ -51,11 +51,6 @@ const medusaConfig = {
       storeCors: STORE_CORS,
       jwtSecret: JWT_SECRET,
       cookieSecret: COOKIE_SECRET
-    },
-    build: {
-      rollupOptions: {
-        external: ["@medusajs/dashboard", "@medusajs/admin-shared"]
-      }
     }
   },
   admin: {
@@ -187,6 +182,16 @@ const medusaConfig = {
     }] : [])
   ],
   plugins: [
+    // Since Medusa 2.22.7 defineConfig adds @medusajs/cloud to every project,
+    // self-hosted ones too. It shows Medusa Cloud announcements in the admin
+    // and fetches them from Medusa's API, which a store on Railway has no use
+    // for. On 2.23.2 its admin widget also crashes the products, orders and
+    // regions pages under `pnpm dev` ("usePermissions must be used within a
+    // PermissionsProvider"). Medusa's documented way to drop it is `disabled`.
+    {
+      resolve: '@medusajs/cloud',
+      options: { disabled: true }
+    },
     // Registered for its API routes and admin settings page only. The search
     // configuration itself belongs to the Search Module above.
     ...(MEILISEARCH_ENABLED ? [{

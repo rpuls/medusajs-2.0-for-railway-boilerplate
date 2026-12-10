@@ -12,7 +12,7 @@ For deployment instructions and the full stack overview, see the <a href="../REA
 
 ---
 
-Next.js 15 (App Router, React 19), Tailwind CSS, TypeScript, and the Medusa JS
+Next.js 16 (App Router, React 19), Tailwind CSS, TypeScript, and the Medusa JS
 SDK. Product pages, cart, guest and account checkout, order history, addresses,
 discount codes, MeiliSearch product search, and Stripe card payments.
 
