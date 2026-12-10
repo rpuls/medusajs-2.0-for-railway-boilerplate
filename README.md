@@ -35,7 +35,7 @@ Deploys the official open-source Medusa 2.0 release and its Next.js starter stor
 
 One click provisions and connects every service (Postgres, Redis, MeiliSearch, S3-compatible storage, backend and storefront), runs the migrations, seeds the database, creates your admin user with a strong random password, and shares API keys between the services automatically. When the health checks go green, the store is live. You handle products; the template handles plumbing.
 
-**And you can run it from ChatGPT or Claude.** Every store also gets its own MCP server, which this template adds on top of Medusa's open-source release. Connect an AI assistant from the admin and ask it for a sales report, a restock list, a new product, or the regions, shipping and tax rates for a country you want to start selling to. Anything shoppers would see waits for your click. [How it works](#run-the-store-from-an-ai-assistant).
+**And you can run it from ChatGPT or Claude.** Every store also gets its own MCP server, which this template adds on top of Medusa's open-source release. Connect an AI assistant from the admin and ask it for a sales report, a restock list, a new product, or the regions, shipping and tax rates for a country you want to start selling to. Anything shoppers would see waits for your click. [How it works](#run-the-store-from-an-ai-assistant), or [watch the walkthrough](https://youtu.be/4RyCL2UhCN8).
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/medusajs-2-0-storefront?referralCode=-Yg50p)
 
@@ -207,6 +207,11 @@ More detail in [storefront/README.md](storefront/README.md).
 </details>
 
 ## Run the store from an AI assistant
+
+[![Watch: how the AI features of this Medusa template work](https://img.youtube.com/vi/4RyCL2UhCN8/hqdefault.jpg)](https://youtu.be/4RyCL2UhCN8)
+
+Understand how the MCP server, the shopper side and the product feeds work
+together in this template: [watch the walkthrough on YouTube](https://youtu.be/4RyCL2UhCN8).
 
 Every store comes with its own MCP server, so ChatGPT, Claude and other MCP
 clients can work on it. Open **AI assistants** in the admin, copy the server URL
