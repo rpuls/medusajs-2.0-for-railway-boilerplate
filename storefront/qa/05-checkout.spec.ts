@@ -1,5 +1,5 @@
 import { test, expect, Page } from "@playwright/test"
-import { addProductToCart, parseMoney, qaEnv, url } from "./helpers"
+import { addProductToCart, manualPaymentOption, parseMoney, qaEnv, url } from "./helpers"
 
 const fillShippingAddress = async (page: Page, email: string) => {
   await page.getByTestId("shipping-first-name-input").fill("Quinn")
@@ -30,10 +30,9 @@ test.describe("Checkout", () => {
     await fillShippingAddress(page, "guest-checkout@example.com")
     await chooseDelivery(page)
 
-    // Without STRIPE_API_KEY the backend registers only the manual provider,
-    // which is what a default deploy gets. The submit button stays disabled
-    // until a method is picked, and PaymentContainer carried no testid at all.
-    await page.getByTestId("payment-option-radio").first().click()
+    // The submit button stays disabled until a method is picked, and
+    // PaymentContainer carried no testid at all.
+    await manualPaymentOption(page).click()
     await page.getByTestId("submit-payment-button").click()
 
     const placeOrder = page.getByTestId("submit-order-button")

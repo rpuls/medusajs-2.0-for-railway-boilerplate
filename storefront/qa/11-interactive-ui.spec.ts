@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test"
-import { addProductToCart, newCustomer, qaEnv, register, url } from "./helpers"
+import { addProductToCart, manualPaymentOption, newCustomer, qaEnv, register, url } from "./helpers"
 
 /**
  * Everything here is driven by Headless UI primitives: Popover for the side
@@ -186,7 +186,7 @@ test.describe("Interactive UI", () => {
     await delivery.click()
     await page.getByTestId("submit-delivery-option-button").click()
 
-    const payment = page.getByTestId("payment-option-radio").first()
+    const payment = manualPaymentOption(page)
     await expect(payment).toBeVisible()
     await payment.click()
     await expect(page.getByTestId("submit-payment-button")).toBeEnabled()

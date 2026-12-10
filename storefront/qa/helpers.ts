@@ -169,6 +169,15 @@ export const cartCount = async (page: Page): Promise<number> => {
   return match ? Number(match[1]) : 0
 }
 
+/**
+ * The manual payment option, which every deploy has. Tests that place an order
+ * without entering a card pick this one by name: with Stripe enabled the card
+ * option is listed first, and choosing it leaves the order waiting for card
+ * details. 13-payment covers cards.
+ */
+export const manualPaymentOption = (page: Page) =>
+  page.locator('[data-testid="payment-option-radio"][data-value*="system_default"]')
+
 /** Reads a money string like "£19.50" into 19.5 so totals can be compared. */
 export const parseMoney = (value: string | null): number => {
   if (!value) {

@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test"
 import {
   addProductToCart,
   login,
+  manualPaymentOption,
   newCustomer,
   qaEnv,
   register,
@@ -27,7 +28,7 @@ const placeOrder = async (page: Page, email: string) => {
   await page.getByTestId("delivery-option-radio").first().click()
   await page.getByTestId("submit-delivery-option-button").click()
 
-  await page.getByTestId("payment-option-radio").first().click()
+  await manualPaymentOption(page).click()
   await page.getByTestId("submit-payment-button").click()
 
   await page.getByTestId("submit-order-button").click()

@@ -1,5 +1,5 @@
 import { test, expect, devices } from "@playwright/test"
-import { expectCartCount, newCustomer, qaEnv, register, url } from "./helpers"
+import { expectCartCount, manualPaymentOption, newCustomer, qaEnv, register, url } from "./helpers"
 
 /**
  * The storefront ships a separate mobile experience: a sticky action bar on
@@ -123,7 +123,7 @@ test.describe("Mobile", () => {
 
     await page.getByTestId("delivery-option-radio").first().click()
     await page.getByTestId("submit-delivery-option-button").click()
-    await page.getByTestId("payment-option-radio").first().click()
+    await manualPaymentOption(page).click()
     await page.getByTestId("submit-payment-button").click()
     await page.getByTestId("submit-order-button").click()
 

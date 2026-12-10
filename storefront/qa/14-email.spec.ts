@@ -1,5 +1,5 @@
 import { test, expect, APIRequestContext, Page } from "@playwright/test"
-import { addProductToCart, qaEnv, url } from "./helpers"
+import { addProductToCart, manualPaymentOption, qaEnv, url } from "./helpers"
 
 /**
  * Confirms the order confirmation email is actually sent.
@@ -45,7 +45,7 @@ const placeOrder = async (page: Page, email: string) => {
   await page.getByTestId("delivery-option-radio").first().click()
   await page.getByTestId("submit-delivery-option-button").click()
 
-  await page.getByTestId("payment-option-radio").first().click()
+  await manualPaymentOption(page).click()
   await page.getByTestId("submit-payment-button").click()
 
   await page.getByTestId("submit-order-button").click()
